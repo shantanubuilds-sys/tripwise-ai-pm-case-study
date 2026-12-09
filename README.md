@@ -386,4 +386,4 @@ It should be validating whether conversational AI creates meaningful value beyon
 The recommended next steps are:
 
 Conduct 5–8 usability sessions with target users.
-Compare conversational input against a structured filter form
+Compare conversational input against a structured filter from 
