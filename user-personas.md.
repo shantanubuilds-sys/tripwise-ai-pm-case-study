@@ -1,0 +1,80 @@
+User Persona — TripWise AI
+1. Primary Persona
+The Budget-Conscious Student Traveler
+
+Persona name: Aarav (fictional persona)
+
+Attribute	Details
+Age	21
+Location	Nagpur, India
+Occupation	College student
+Travel purpose	Personal trips
+Budget	Limited
+Travel frequency	To be researched
+Technical comfort	Assumed to be comfortable with mobile apps
+
+Note: This persona is a research hypothesis, not a real interview participant.
+
+2. Goals
+Find affordable flights and accommodation.
+Stay within a fixed travel budget.
+Compare options without excessive effort.
+Find accommodation that meets basic safety and location requirements.
+Make a confident travel decision.
+3. Pain Points (Hypotheses)
+Comparing multiple travel options can be time-consuming.
+Important preferences may be difficult to balance.
+Low-cost options may involve inconvenient travel timings.
+Hotel choices may require checking several different factors.
+Users may struggle to understand why one option is better suited than another.
+
+These pain points need validation through interviews.
+
+4. Current Behaviour (To Be Validated)
+
+Potential behaviours to investigate:
+
+Searches for flights on online travel platforms.
+Sorts results by price.
+Compares hotel ratings and locations.
+Uses multiple websites before deciding.
+Asks friends or family for recommendations.
+5. Needs and Expectations
+Need	Expected product experience
+Budget control	Respect the maximum budget
+Convenience	Reduce unnecessary comparison effort
+Relevance	Show options matching stated preferences
+Transparency	Explain recommendation reasons
+Control	Allow users to correct preferences
+6. How TripWise AI Could Help
+
+TripWise aims to:
+
+Understand travel preferences expressed in natural language.
+Ask clarifying questions when necessary.
+Retrieve relevant options from its dataset.
+Prioritize hard constraints.
+Explain why recommendations match the user's requirements.
+7. Key Product Risk
+
+The primary user may already be comfortable using price filters on existing travel platforms.
+
+If traditional filters provide the same decision quality with less effort, conversational AI may not offer sufficient additional value.
+
+8. Research Questions
+
+The following questions should be explored during user interviews:
+
+How do you currently plan a budget trip?
+Which platforms do you use?
+What is the most frustrating part of comparing travel options?
+How do you decide between a cheaper option and a more convenient one?
+Have you ever abandoned a travel search because comparing options was too difficult?
+Would you prefer entering travel preferences through a conversation or a structured form? Why?
+9. Validation Status
+
+Status: Hypothesis-based persona.
+
+No real user interviews have been conducted yet. The demographic profile, behaviours and pain points should be updated based on actual research.
+
+Product Management takeaway: A persona should represent real user behaviour and needs, not just a fictional character with an attractive profile.
