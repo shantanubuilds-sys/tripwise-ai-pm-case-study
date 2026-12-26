@@ -1,1 +1,82 @@
-
+TripWise AI — PRD (V1)
+Shantanu Daberao · Draft · 26 December 2026
+PRD = Product Requirements Document. Status: the core idea is not yet validated. All targets below are proposed hypotheses, not measured results.
+Prototype
+Problem
+Price-sensitive travellers must weigh budget, timing, safety and location across many flight and hotel options. We believe this makes deciding slow and uncertain. We do not yet have evidence of how often this happens or how much it costs them.
+Target user and scenario
+A 21-year-old student in Nagpur planning a 4-day trip to Delhi with a hard budget of ₹15,000, who wants a low price, a safe hotel and easy access to transport.
+Hypothesis
+Describing a trip in plain language and getting explained recommendations helps this user decide faster or with more confidence than a 4-field filter form that uses the same data and ranking.
+Goals
+1.  Median time to decision is at least 20% lower than with the form.
+2.  At least 70% of testers rate their confidence 4 or 5 out of 5.
+3.  Zero recommendations break the hard budget cap.
+4.  At least 80% of testers can correctly say why the top option was recommended.
+Non-goals for V1
+• Booking or payment: V1 only links out.
+• Live prices or inventory: demo data keeps the test controlled.
+• Trip sharing and referrals: there is no evidence yet that users will share.
+• An agent that books the whole trip: premature until V1 proves its value.
+• Accounts and login: not needed to test the hypothesis.
+User stories
+• As a student traveller, I want to describe my trip in one message so that I don’t have to set many filters.
+• As a student traveller, I want to be asked for missing details so that results fit my trip.
+• As a student traveller, I want to see why an option fits so that I can judge whether to trust it.
+• As a student traveller, I want to compare options side by side so that I can see the trade-offs.
+• As a student traveller, I want to correct a misunderstanding so that one wrong reading doesn’t spoil my results.
+• As a student traveller, I want to be told when nothing fits my budget so that I can decide what to change.
+Requirements
+RAG (Retrieval-Augmented Generation) means the AI answers using records fetched from our dataset, not from its own memory.
+P0: must have
+Requirement	Acceptance criteria
+Constraint extraction	Origin, destination, dates or duration, budget and priorities are shown back to the user and can be edited
+Clarifying questions	If origin, destination, dates or budget is missing, ask before recommending
+Grounded retrieval	Every price, rating and amenity shown exists in the dataset
+Ranking	Order: hard constraints, budget fit, stated preferences, convenience, quality
+Explanations	Built from a template filled with dataset fields, so each claim can be checked
+Fallback	If extraction fails or the user says it is wrong, show the 4-field form
+No valid result	Say so, and ask which constraint to relax; never exceed the budget silently
+Honest labelling	Demo data is labelled; no claim that anything is booked or available
+Comparison and link-out	Compare up to 3 options; booking link opens an external site
+P1: should have
+• Follow-up refinement, such as “cheaper” or “closer to the metro”.
+• Mobile layout with chat and results stacked.
+• Funnel tracking from landing to booking-link click.
+P2: later
+• Live flight and hotel data.
+• Save and share a trip.
+• Priority order that changes by traveller type.
+Success metrics
+NSM (North Star Metric, the one number that best reflects user value): Confident Decision Rate, the share of started sessions in which the user picks an option and rates confidence 4 or higher.
+Type	Metric	Proposed target
+Leading	Task completion	80%
+Leading	Correct constraint extraction on a fixed test set	90%
+Guardrail	Budget violations and invented facts	0
+Lagging	Return for a second trip within 90 days	Set after a baseline exists
+Validation plan and release gate
+Test with 5–8 people who match the user. Each tries both the chat and the form, with half starting on each, using two comparable scenarios. Record decision time, confidence, constraint violations, preference and comprehension.
+• Continue if chat meets goal 1 or beats the form clearly on confidence, with no budget violations.
+• Change direction if the form does as well or better: keep the ranking and explanations, and drop chat as the main input.
+A sample this small gives direction, not statistical proof.
+Evaluation before user testing
+LLM (Large Language Model) output is checked on at least 30 test prompts. Pass or fail: budget respected, facts grounded, missing details asked for, stays on travel. Scored 1–5 by a human: usefulness, explanation quality, conversation quality, clarity. The proposed pass mark is all pass or fail checks passing and an average score of at least 4.
+Business model (hypothesis)
+Affiliate commission on bookings made through outbound links. Untested. Before scaling, the commission per session must be compared with the AI cost per session.
+Risks
+Risk	Response
+A filter form is just as good	Run the validation test before adding features
+Explanations sound confident but are wrong	Template explanations and grounding checks
+Large travel sites copy the feature	No moat claimed yet; learn what users value first
+Real prices differ at checkout	Show price timestamps once live data is used
+Open questions
+• Do students trust an AI recommendation with ₹15,000? (User research, blocks further build)
+• How many of them struggle with this today, and how often? (User research)
+• Which flight and hotel data providers would allow access, at what cost? (Engineering, not blocking V1)
+• What does one session cost in AI usage? (Engineering)
+Milestones
+1.  Interview 5 target users about their last trip.
+2.  Build the form version and the test prompt set.
+3.  Pass the evaluation checks.
+4.  Run the comparison test.
+5.  Decide: continue or change direction.
